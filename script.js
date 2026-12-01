@@ -35,20 +35,28 @@
   }
 
   var toggle = document.getElementById("menu-toggle");
+  var closeBtn = document.getElementById("menu-close");
   function closeMenu() { document.body.classList.remove("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
+  function openMenu() { document.body.classList.add("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "true"); }
   if (toggle) {
     toggle.addEventListener("click", function (e) {
       e.stopPropagation();
-      var open = document.body.classList.toggle("menu-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", function (e) {
-      if (document.body.classList.contains("menu-open") && !e.target.closest("#sidebar")) closeMenu();
-    });
-    document.querySelectorAll("#sidebar a").forEach(function (a) {
-      a.addEventListener("click", closeMenu);
+      if (document.body.classList.contains("menu-open")) closeMenu();
+      else openMenu();
     });
   }
+  if (closeBtn) closeBtn.addEventListener("click", function (e) { e.stopPropagation(); closeMenu(); });
+  var backdrop = document.getElementById("menu-backdrop");
+  if (backdrop) backdrop.addEventListener("click", function (e) { e.preventDefault(); closeMenu(); });
+  document.addEventListener("click", function (e) {
+    if (document.body.classList.contains("menu-open") && !e.target.closest("#sidebar") && !e.target.closest("#menu-toggle")) closeMenu();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeMenu();
+  });
+  document.querySelectorAll("#sidebar a").forEach(function (a) {
+    a.addEventListener("click", closeMenu);
+  });
 
   var copyPage = document.getElementById("copy-page-link");
   if (copyPage) copyPage.addEventListener("click", function (e) {

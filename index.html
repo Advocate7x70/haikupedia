@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#content">Jump to content</a>
@@ -46,8 +46,10 @@
     </nav>
   </header>
 
+  <button class="menu-backdrop" id="menu-backdrop" type="button" tabindex="-1" aria-label="Close main menu"></button>
   <div class="page" id="top">
     <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+      <button class="menu-close" id="menu-close" type="button" aria-label="Close main menu">&times;</button>
       <a class="logo" href="#top" aria-label="Haikupedia, the free-verse encyclopedia">
         <img class="logo-globe" src="logo-globe.png" alt="" width="106" height="137">
       </a>
@@ -240,6 +242,6 @@ And called it progress</div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>
