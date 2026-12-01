@@ -1,0 +1,184 @@
+/* Haikupedia: tiny vanilla JS enhancements. The haiku markup in index.html is the data. */
+(function () {
+  "use strict";
+  var SITE = "https://haikupedia.net/";
+  var list = document.getElementById("haiku-list");
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".haiku"));
+
+  function slugify(s) {
+    return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "haiku";
+  }
+  function text(el) { return el ? el.textContent.trim() : ""; }
+  function pageUrl(id) { return SITE + "#" + id; }
+
+  var toastEl = document.getElementById("toast"), toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 1800);
+  }
+  function copy(str) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(str).then(function () { toast("Link copied. Go forth and cite."); });
+    }
+    var ta = document.createElement("textarea");
+    ta.value = str; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); toast("Link copied. Go forth and cite."); }
+    catch (e) { window.prompt("Copy this link:", str); }
+    document.body.removeChild(ta);
+    return Promise.resolve();
+  }
+
+  // ---- enhance every card: id anchor, linked title, [citation needed], share buttons ----
+  var used = {};
+  cards.forEach(function (card) {
+    var titleEl = card.querySelector(".title");
+    var linesEl = card.querySelector(".lines");
+    var title = text(titleEl);
+    var id = slugify(title), base = id, n = 2;
+    while (used[id] || (document.getElementById(id) && document.getElementById(id) !== card)) { id = base + "-" + n++; }
+    used[id] = true;
+    card.id = id;
+    card.setAttribute("data-title", title.toLowerCase());
+
+    if (titleEl && !titleEl.querySelector("a")) {
+      var a = document.createElement("a");
+      a.href = "#" + id; a.textContent = title; a.title = "Permalink to " + title;
+      titleEl.textContent = ""; titleEl.appendChild(a);
+    }
+    var lines = text(linesEl);
+    card.setAttribute("data-lines", lines);
+    if (linesEl && !linesEl.querySelector(".cn")) {
+      var sup = document.createElement("sup");
+      sup.className = "cn";
+      sup.innerHTML = '[<a href="#about" title="This haiku needs additional syllables for verification">citation needed</a>]';
+      linesEl.appendChild(sup);
+    }
+
+    var actions = document.createElement("div");
+    actions.className = "actions";
+    var copyBtn = document.createElement("button");
+    copyBtn.type = "button"; copyBtn.textContent = "\uD83D\uDD17 Copy link";
+    copyBtn.setAttribute("aria-label", "Copy link to " + title);
+    copyBtn.addEventListener("click", function () {
+      history.replaceState(null, "", "#" + id);
+      copy(pageUrl(id));
+    });
+    var x = document.createElement("a");
+    x.textContent = "Share on X";
+    x.target = "_blank"; x.rel = "noopener";
+    x.setAttribute("aria-label", "Share " + title + " on X");
+    x.href = "https://x.com/intent/post?text=" + encodeURIComponent(title + "\n\n" + lines + "\n\n") +
+      "&url=" + encodeURIComponent(pageUrl(id));
+    actions.appendChild(copyBtn); actions.appendChild(x);
+    card.appendChild(actions);
+  });
+
+  // ---- article count + reading time ----
+  var countEl = document.getElementById("article-count");
+  if (countEl) countEl.textContent = cards.length.toLocaleString();
+  var rt = document.getElementById("read-time");
+  if (rt) rt.textContent = Math.max(1, Math.round(cards.length * 4)).toLocaleString();
+
+  // ---- today's featured article = newest (first) haiku ----
+  var slot = document.getElementById("featured-slot");
+  if (slot && cards[0]) {
+    var f = cards[0];
+    var fTitle = text(f.querySelector(".title"));
+    var fLines = f.getAttribute("data-lines") || "";
+    var srcA = f.querySelector(".source a");
+    slot.innerHTML = "";
+    var h = document.createElement("h3"); h.className = "tfa-title";
+    var ha = document.createElement("a"); ha.href = "#" + f.id; ha.textContent = fTitle; h.appendChild(ha);
+    var p = document.createElement("p"); p.className = "tfa-lines"; p.textContent = fLines;
+    var meta = document.createElement("p"); meta.className = "tfa-meta";
+    meta.innerHTML = "Freshly condensed from the full-length article on " +
+      (srcA ? '<a href="' + srcA.href + '" target="_blank" rel="noopener">Wikipedia</a>' : "Wikipedia") +
+      ', which is roughly 9,000 syllables too long. (<a href="#' + f.id + '">Full article\u2026</a>)';
+    slot.appendChild(h); slot.appendChild(p); slot.appendChild(meta);
+  }
+
+  // ---- highlight + scroll helper ----
+  function highlight(card) {
+    cards.forEach(function (c) { c.classList.remove("highlight"); });
+    card.hidden = false;
+    card.classList.add("highlight");
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { card.classList.remove("highlight"); }, 2600);
+  }
+  function fromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el && el.classList.contains("haiku")) highlight(el);
+  }
+  window.addEventListener("hashchange", fromHash);
+  if (location.hash) setTimeout(fromHash, 150);
+
+  // ---- random haiku ----
+  var rand = document.getElementById("random-link");
+  if (rand) rand.addEventListener("click", function (e) {
+    e.preventDefault();
+    closeMenu();
+    var pick = cards[Math.floor(Math.random() * cards.length)];
+    history.replaceState(null, "", "#" + pick.id);
+    highlight(pick);
+  });
+
+  // ---- search filters by title ----
+  var input = document.getElementById("search-input");
+  var noRes = document.getElementById("no-results");
+  if (input) {
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var match = !q || c.getAttribute("data-title").indexOf(q) !== -1;
+        c.hidden = !match; if (match) shown++;
+      });
+      if (noRes) noRes.hidden = shown !== 0;
+      if (q && window.scrollY < document.getElementById("articles").offsetTop - 200) {
+        document.getElementById("articles").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    input.form && input.form.addEventListener("submit", function () {
+      var first = cards.filter(function (c) { return !c.hidden; })[0];
+      if (first && input.value.trim()) highlight(first);
+    });
+  }
+
+  // ---- misc ----
+  var copyPage = document.getElementById("copy-page-link");
+  if (copyPage) copyPage.addEventListener("click", function (e) { e.preventDefault(); copy(SITE); });
+  var donate = document.getElementById("donate-link");
+  if (donate) donate.addEventListener("click", function () { toast("Thank you! Your 3 syllables have been received."); closeMenu(); });
+
+  var le = document.getElementById("last-edited");
+  if (le) {
+    var d = new Date();
+    le.textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
+      ", at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
+      " (probably by someone counting on their fingers)";
+  }
+
+  // ---- mobile menu ----
+  var toggle = document.getElementById("menu-toggle");
+  function closeMenu() { document.body.classList.remove("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
+  if (toggle) {
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = document.body.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (document.body.classList.contains("menu-open") && !e.target.closest("#sidebar")) closeMenu();
+    });
+    document.querySelectorAll("#sidebar a").forEach(function (a) {
+      if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", closeMenu);
+    });
+  }
+})();
