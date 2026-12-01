@@ -1,0 +1,45 @@
+name: Commit logo PNGs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets-b64.json
+      - .github/workflows/commit-logos.yml
+  workflow_dispatch:
+
+jobs:
+  commit-logos:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PNG assets and commit
+        run: |
+          python3 << 'PY'
+          import json, base64, pathlib, sys
+          data = json.loads(pathlib.Path("assets-b64.json").read_text())
+          changed = False
+          for path, b64 in data.items():
+              if ".." in path or path.startswith("/") or "/" in path:
+                  raise SystemExit(f"refusing path {path}")
+              raw = base64.b64decode(b64)
+              p = pathlib.Path(path)
+              if not p.exists() or p.read_bytes() != raw:
+                  p.write_bytes(raw)
+                  changed = True
+                  print("wrote", path, len(raw))
+              else:
+                  print("unchanged", path)
+          pathlib.Path("/tmp/logos-changed").write_text("yes" if changed else "no")
+          PY
+          if [ "$(cat /tmp/logos-changed)" != "yes" ]; then
+            echo "PNGs already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logo.png logo-globe.png favicon.png apple-touch-icon.png
+          git commit -m "Add original Haikupedia logo assets"
+          git push
