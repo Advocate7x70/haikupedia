@@ -2,16 +2,8 @@
 (function () {
   "use strict";
   var SITE = "https://haikupedia.net/";
-  var list = document.getElementById("haiku-list");
-  if (!list) return;
-  var cards = Array.prototype.slice.call(list.querySelectorAll(".haiku"));
 
-  function slugify(s) {
-    return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "haiku";
-  }
   function text(el) { return el ? el.textContent.trim() : ""; }
-  function pageUrl(id) { return SITE + "#" + id; }
 
   var toastEl = document.getElementById("toast"), toastTimer;
   function toast(msg) {
@@ -33,6 +25,74 @@
     document.body.removeChild(ta);
     return Promise.resolve();
   }
+
+  var le = document.getElementById("last-edited");
+  if (le) {
+    var d = new Date();
+    le.textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
+      ", at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
+      " (probably by someone counting on their fingers)";
+  }
+
+  var toggle = document.getElementById("menu-toggle");
+  function closeMenu() { document.body.classList.remove("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
+  if (toggle) {
+    toggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = document.body.classList.toggle("menu-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function (e) {
+      if (document.body.classList.contains("menu-open") && !e.target.closest("#sidebar")) closeMenu();
+    });
+    document.querySelectorAll("#sidebar a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+  }
+
+  var copyPage = document.getElementById("copy-page-link");
+  if (copyPage) copyPage.addEventListener("click", function (e) {
+    e.preventDefault();
+    copy(location.href.split("#")[0]);
+  });
+  var donate = document.getElementById("donate-link");
+  if (donate) donate.addEventListener("click", function () { toast("Thank you! Your 3 syllables have been received."); closeMenu(); });
+
+  // ---- submit form: POST to Google Forms via hidden iframe, then show thanks ----
+  var form = document.getElementById("submit-form");
+  var thanks = document.getElementById("thanks-box");
+  var iframe = document.getElementById("hidden_iframe");
+  var submitBtn = document.getElementById("submit-btn");
+  if (form && thanks) {
+    var awaiting = false;
+    function showThanks() {
+      if (!awaiting) return;
+      awaiting = false;
+      document.body.classList.add("submitted");
+      thanks.classList.add("show");
+      thanks.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (submitBtn) submitBtn.disabled = false;
+    }
+    form.addEventListener("submit", function () {
+      if (!form.checkValidity()) return;
+      awaiting = true;
+      if (submitBtn) submitBtn.disabled = true;
+      setTimeout(showThanks, 900);
+    });
+    if (iframe) iframe.addEventListener("load", function () {
+      if (awaiting) showThanks();
+    });
+  }
+
+  var list = document.getElementById("haiku-list");
+  if (!list) return;
+  var cards = Array.prototype.slice.call(list.querySelectorAll(".haiku"));
+
+  function slugify(s) {
+    return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "haiku";
+  }
+  function pageUrl(id) { return SITE + "#" + id; }
 
   // ---- enhance every card: id anchor, linked title, [citation needed], share buttons ----
   var used = {};
@@ -120,65 +180,50 @@
   window.addEventListener("hashchange", fromHash);
   if (location.hash) setTimeout(fromHash, 150);
 
+  function pickRandom() {
+    var pick = cards[Math.floor(Math.random() * cards.length)];
+    if (!pick) return;
+    history.replaceState(null, "", "#" + pick.id);
+    highlight(pick);
+  }
+
   // ---- random haiku ----
   var rand = document.getElementById("random-link");
   if (rand) rand.addEventListener("click", function (e) {
     e.preventDefault();
     closeMenu();
-    var pick = cards[Math.floor(Math.random() * cards.length)];
-    history.replaceState(null, "", "#" + pick.id);
-    highlight(pick);
+    pickRandom();
   });
+  try {
+    if (new URLSearchParams(location.search).get("random") === "1") {
+      setTimeout(pickRandom, 200);
+    }
+  } catch (e) {}
 
   // ---- search filters by title ----
   var input = document.getElementById("search-input");
   var noRes = document.getElementById("no-results");
-  if (input) {
-    input.addEventListener("input", function () {
-      var q = input.value.trim().toLowerCase(), shown = 0;
-      cards.forEach(function (c) {
-        var match = !q || c.getAttribute("data-title").indexOf(q) !== -1;
-        c.hidden = !match; if (match) shown++;
-      });
-      if (noRes) noRes.hidden = shown !== 0;
-      if (q && window.scrollY < document.getElementById("articles").offsetTop - 200) {
-        document.getElementById("articles").scrollIntoView({ behavior: "smooth" });
-      }
+  function applySearch(q) {
+    q = (q || "").trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var match = !q || c.getAttribute("data-title").indexOf(q) !== -1;
+      c.hidden = !match; if (match) shown++;
     });
+    if (noRes) noRes.hidden = shown !== 0;
+    if (q && document.getElementById("articles") && window.scrollY < document.getElementById("articles").offsetTop - 200) {
+      document.getElementById("articles").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+  if (input) {
+    try {
+      var preset = new URLSearchParams(location.search).get("q");
+      if (preset) { input.value = preset; applySearch(preset); }
+    } catch (e) {}
+    input.addEventListener("input", function () { applySearch(input.value); });
     input.form && input.form.addEventListener("submit", function () {
       var first = cards.filter(function (c) { return !c.hidden; })[0];
       if (first && input.value.trim()) highlight(first);
-    });
-  }
-
-  // ---- misc ----
-  var copyPage = document.getElementById("copy-page-link");
-  if (copyPage) copyPage.addEventListener("click", function (e) { e.preventDefault(); copy(SITE); });
-  var donate = document.getElementById("donate-link");
-  if (donate) donate.addEventListener("click", function () { toast("Thank you! Your 3 syllables have been received."); closeMenu(); });
-
-  var le = document.getElementById("last-edited");
-  if (le) {
-    var d = new Date();
-    le.textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
-      ", at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
-      " (probably by someone counting on their fingers)";
-  }
-
-  // ---- mobile menu ----
-  var toggle = document.getElementById("menu-toggle");
-  function closeMenu() { document.body.classList.remove("menu-open"); if (toggle) toggle.setAttribute("aria-expanded", "false"); }
-  if (toggle) {
-    toggle.addEventListener("click", function (e) {
-      e.stopPropagation();
-      var open = document.body.classList.toggle("menu-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    document.addEventListener("click", function (e) {
-      if (document.body.classList.contains("menu-open") && !e.target.closest("#sidebar")) closeMenu();
-    });
-    document.querySelectorAll("#sidebar a").forEach(function (a) {
-      if (a.getAttribute("href").charAt(0) === "#") a.addEventListener("click", closeMenu);
     });
   }
 })();

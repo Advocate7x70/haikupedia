@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Haikupedia:Submit an article</title>
+  <meta name="description" content="Submit a 5-7-5 Wikipedia haiku to Haikupedia. The editorial board (one guy) will take it from there.">
+  <link rel="canonical" href="https://haikupedia.net/submit.html">
+  <meta name="theme-color" content="#f3e9d3">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Haikupedia">
+  <meta property="og:title" content="Haikupedia:Submit an article">
+  <meta property="og:description" content="Got 17 syllables and a source? Submit a haiku to the free-verse encyclopedia.">
+  <meta property="og:url" content="https://haikupedia.net/submit.html">
+  <meta property="og:image" content="https://haikupedia.net/logo.png">
+  <meta property="og:image:alt" content="Haikupedia: Who has time to read?">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Haikupedia:Submit an article">
+  <meta name="twitter:description" content="Got 17 syllables and a source? Submit a haiku to the free-verse encyclopedia.">
+  <meta name="twitter:image" content="https://haikupedia.net/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Jump to content</a>
+
+  <header class="topbar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open main menu" aria-expanded="false" aria-controls="sidebar">&#9776;</button>
+    <a class="topbar-brand" href="index.html" aria-label="Haikupedia main page">
+      <img class="topbar-globe" src="logo-globe.png" alt="" width="40" height="52">
+      <span class="wordmark">Haikupedia</span>
+    </a>
+    <form class="search" role="search" action="index.html" method="get">
+      <label for="search-input" class="visually-hidden">Search Haikupedia</label>
+      <input id="search-input" name="q" type="search" placeholder="Search Haikupedia" autocomplete="off">
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+    <nav class="personal" aria-label="Personal tools">
+      <s>Create account</s>
+      <s>Log in</s>
+      <span class="doodle-note">just read it</span>
+    </nav>
+  </header>
+
+  <div class="page" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Site navigation">
+      <a class="logo" href="index.html" aria-label="Haikupedia, the free-verse encyclopedia">
+        <img class="logo-globe" src="logo-globe.png" alt="" width="106" height="137">
+      </a>
+      <nav class="portal" aria-label="Navigation">
+        <h2 class="portal-heading">Navigation</h2>
+        <ul>
+          <li><a href="index.html">Main page</a></li>
+          <li><a href="index.html#articles">All articles</a></li>
+          <li><a href="index.html?random=1">Random haiku</a></li>
+          <li><a href="index.html#about">About Haikupedia</a></li>
+          <li><a href="index.html#donate">Donate (syllables)</a></li>
+        </ul>
+      </nav>
+      <nav class="portal" aria-label="Contribute">
+        <h2 class="portal-heading">Contribute</h2>
+        <ul>
+          <li><a href="submit.html" aria-current="page">Submit an article</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Haiku" target="_blank" rel="noopener">Help: Counting to 17</a></li>
+        </ul>
+      </nav>
+      <nav class="portal" aria-label="Tools">
+        <h2 class="portal-heading">Tools</h2>
+        <ul>
+          <li><a href="#" id="copy-page-link">Copy page link</a></li>
+          <li><a href="#" onclick="window.print();return false;">Printable version (17 lines max)</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="content" id="content">
+      <a class="masthead" href="index.html">
+        <img src="logo.png" alt="Haikupedia: Who has time to read?" width="480" height="136">
+      </a>
+      <div class="tabs">
+        <nav class="tabs-left" aria-label="Namespaces">
+          <a class="tab" href="index.html">Main Page</a>
+          <a class="tab" href="index.html#talk">Talk</a>
+        </nav>
+        <nav class="tabs-right" aria-label="Views">
+          <a class="tab selected" href="submit.html">Submit</a>
+        </nav>
+      </div>
+
+      <div class="body-area">
+        <h1 class="firstHeading">Submit an article</h1>
+        <div class="siteSub">From Haikupedia, the free-verse encyclopedia</div>
+
+        <div class="intro-blurb">
+          <p>Got 17 syllables and a source? The editorial board (one guy, several cups of coffee) will take it from there. No login, no account, no 40-page style guide.</p>
+          <p>Articles must be one haiku: five syllables, then seven, then five, summarizing a real Wikipedia page. Complaints about the syllable count will be archived in 5-7-5.</p>
+        </div>
+
+        <div class="thanks-box" id="thanks-box" role="status" aria-live="polite">
+          <h2>Thanks!</h2>
+          <p>Your haiku has been submitted for peer review (by one guy).</p>
+          <p><a href="index.html">Back to the main page</a> &middot; <a href="submit.html">Submit another</a></p>
+        </div>
+
+        <iframe name="hidden_iframe" id="hidden_iframe" title="Submission result" class="visually-hidden"></iframe>
+        <form class="article-form" id="submit-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfQL4R2UWLNkg2xAryt0e_qmA-V9DKDqaNXmVmkPjhTzpJuzw/formResponse" method="POST" target="hidden_iframe">
+          <input type="hidden" name="fvv" value="1">
+          <input type="hidden" name="pageHistory" value="0">
+
+          <div class="field">
+            <label for="entry-haiku">What is your haiku? <span class="req" title="Required">*</span></label>
+            <span class="hint" id="hint-haiku">Tip: The structure is 3 lines with 5 syllables in the first line, 7 in the second, and 5 in the third.</span>
+            <textarea id="entry-haiku" name="entry.1000000" required rows="4" aria-describedby="hint-haiku" placeholder="Five syllables here&#10;Then seven syllables next&#10;Five to finish it"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="entry-wiki">Include a link to the wikipedia article you're citing. <span class="req" title="Required">*</span></label>
+            <input id="entry-wiki" name="entry.1000001" type="text" required inputmode="url" autocomplete="off" placeholder="https://en.wikipedia.org/wiki/&hellip;">
+          </div>
+
+          <div class="field">
+            <label for="entry-date">Should this post on a certain date? If so, include the date.</label>
+            <input id="entry-date" name="entry.1000003" type="text" autocomplete="off" placeholder="e.g. December 15, 2026">
+          </div>
+
+          <div class="field">
+            <label for="entry-who">Who are you?</label>
+            <span class="hint" id="hint-who">Include your Twitter name (like this: @twittername) and we'll credit you, if we use your haiku.</span>
+            <input id="entry-who" name="entry.1000004" type="text" autocomplete="nickname" aria-describedby="hint-who" placeholder="@twittername">
+          </div>
+
+          <div class="field">
+            <label for="entry-site">Website (optional)</label>
+            <span class="hint" id="hint-site">Add a link to your blog or website, and we'll link to you if we use your haiku.</span>
+            <input id="entry-site" name="entry.1000005" type="text" inputmode="url" autocomplete="url" aria-describedby="hint-site" placeholder="https://">
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="submit-btn" id="submit-btn">Submit this haiku</button>
+            <span class="form-alt">Having trouble? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQL4R2UWLNkg2xAryt0e_qmA-V9DKDqaNXmVmkPjhTzpJuzw/viewform" target="_blank" rel="noopener">Use the regular form</a>.</span>
+          </div>
+        </form>
+      </div>
+
+      <footer class="footer">
+        <p>This page was last doodled on <span id="last-edited">today</span>.</p>
+        <p>Text is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike License</a>; additional syllables may apply. <s>This article is too long.</s> Haikupedia is a parody and is not affiliated with Wikipedia or the Wikimedia Foundation.</p>
+        <ul class="footer-links">
+          <li><a href="index.html#about">About Haikupedia</a></li>
+          <li><a href="index.html#about">Disclaimers (5-7-5)</a></li>
+          <li><a href="index.html">Back to the main page</a></li>
+        </ul>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
