@@ -102,7 +102,7 @@
   }
   function pageUrl(id) { return SITE + "#" + id; }
 
-  // ---- enhance every card: id anchor, linked title, [citation needed], share buttons ----
+  // ---- enhance every card: id anchor, linked title, share buttons ----
   var used = {};
   cards.forEach(function (card) {
     var titleEl = card.querySelector(".title");
@@ -121,12 +121,6 @@
     }
     var lines = text(linesEl);
     card.setAttribute("data-lines", lines);
-    if (linesEl && !linesEl.querySelector(".cn")) {
-      var sup = document.createElement("sup");
-      sup.className = "cn";
-      sup.innerHTML = '[<a href="#about" title="This haiku needs additional syllables for verification">citation needed</a>]';
-      linesEl.appendChild(sup);
-    }
 
     var actions = document.createElement("div");
     actions.className = "actions";
