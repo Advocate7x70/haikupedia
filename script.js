@@ -94,7 +94,8 @@
 
   var list = document.getElementById("haiku-list");
   if (!list) return;
-  var cards = Array.prototype.slice.call(list.querySelectorAll(".haiku"));
+  // the main list first (its first card is the featured article), then the original-2011 archive list
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#haiku-list .haiku, #archive-list .haiku"));
 
   function slugify(s) {
     return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
@@ -108,7 +109,7 @@
     var titleEl = card.querySelector(".title");
     var linesEl = card.querySelector(".lines");
     var title = text(titleEl);
-    var id = slugify(title), base = id, n = 2;
+    var id = card.getAttribute("data-slug") || slugify(title), base = id, n = 2;
     while (used[id] || (document.getElementById(id) && document.getElementById(id) !== card)) { id = base + "-" + n++; }
     used[id] = true;
     card.id = id;
@@ -213,6 +214,8 @@
       c.hidden = !match; if (match) shown++;
     });
     if (noRes) noRes.hidden = shown !== 0;
+    var arch = document.getElementById("archive");
+    if (arch) arch.hidden = !!q && !arch.querySelector(".haiku:not([hidden])");
     if (q && document.getElementById("articles") && window.scrollY < document.getElementById("articles").offsetTop - 200) {
       document.getElementById("articles").scrollIntoView({ behavior: "smooth" });
     }

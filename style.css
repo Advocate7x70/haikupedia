@@ -322,6 +322,19 @@ s::after, del::after {
 }
 .haiku[hidden] { display: none; }
 
+/* ---------- original 2011 archive: drawings + bylines ---------- */
+.archive { margin-top: 28px; }
+.archive[hidden] { display: none; }
+.archive-intro { margin: 0 0 16px; }
+.haiku .byline { font-family: var(--doodle); font-size: 0.95em; color: var(--muted); margin: -2px 0 8px; }
+.haiku .drawing { margin: 2px 0 10px; text-align: center; }
+.haiku .drawing img {
+  display: inline-block; max-width: 100%; height: auto; max-height: 300px;
+  mix-blend-mode: multiply; transform: rotate(-0.8deg);
+}
+.haiku:nth-child(2n) .drawing img { transform: rotate(0.7deg); }
+.haiku:nth-child(3n) .drawing img { transform: rotate(-0.3deg); }
+
 .about { margin-top: 10px; }
 
 /* ---------- footer ---------- */
