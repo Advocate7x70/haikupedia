@@ -1,0 +1,40 @@
+name: Commit archive drawings
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - archive-b64/*.json
+      - .github/workflows/commit-archive-images.yml
+  workflow_dispatch:
+
+jobs:
+  commit-archive-images:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode drawings and commit
+        run: |
+          mkdir -p images/archive
+          python3 << 'PY'
+          import json, base64, pathlib, re, glob
+          n = 0
+          for jf in sorted(glob.glob("archive-b64/*.json")):
+              data = json.loads(pathlib.Path(jf).read_text())
+              for path, b64 in data.items():
+                  if not re.fullmatch(r"images/archive/[A-Za-z0-9._-]+\.(png|jpg)", path):
+                      raise SystemExit(f"refusing path {path}")
+                  pathlib.Path(path).write_bytes(base64.b64decode(b64))
+                  n += 1
+          print("wrote", n, "images")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch archive-b64/*.json
+          git add images/archive
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add original Haikupedia drawings (2011 archive)"
+          git pull --rebase origin main
+          git push
