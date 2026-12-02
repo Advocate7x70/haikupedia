@@ -136,7 +136,7 @@
     x.target = "_blank"; x.rel = "noopener";
     x.setAttribute("aria-label", "Share " + title + " on X");
     x.href = "https://x.com/intent/post?text=" + encodeURIComponent(title + "\n\n" + lines + "\n\n") +
-      "&url=" + encodeURIComponent(pageUrl(id));
+      "&url=" + encodeURIComponent(pageUrl(id)) + "&via=haikupedia";
     actions.appendChild(copyBtn); actions.appendChild(x);
     card.appendChild(actions);
   });
