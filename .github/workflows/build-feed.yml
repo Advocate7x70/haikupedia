@@ -1,0 +1,35 @@
+name: Update RSS feed
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - scripts/build_feed.py
+      - .github/workflows/build-feed.yml
+  workflow_dispatch:
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Regenerate feed.xml
+        run: python3 scripts/build_feed.py
+
+      - name: Commit feed.xml if it changed
+        run: |
+          if git diff --quiet -- feed.xml; then
+            echo "feed.xml unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add feed.xml
+          git commit -m "Update RSS feed from latest haikus"
+          git push

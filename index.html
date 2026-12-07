@@ -18,12 +18,28 @@
   <meta name="twitter:title" content="Haikupedia, the free-verse encyclopedia">
   <meta name="twitter:description" content="Wikipedia articles summarized as witty 5-7-5 haiku. 17 syllables per article.">
   <meta name="twitter:image" content="https://haikupedia.net/logo.png">
+  <meta name="twitter:site" content="@haikupedia">
+  <link rel="alternate" type="application/rss+xml" title="Haikupedia RSS" href="https://haikupedia.net/feed.xml">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&family=Permanent+Marker&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Haikupedia",
+    "url": "https://haikupedia.net/",
+    "description": "Haikupedia summarizes Wikipedia articles as funny 5-7-5 haiku. The encyclopedia anyone can finish reading: 17 syllables per article.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://haikupedia.net/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#content">Jump to content</a>
@@ -76,6 +92,7 @@
         <ul>
           <li><a href="#" id="copy-page-link">Copy page link</a></li>
           <li><a href="#" onclick="window.print();return false;">Printable version (17 lines max)</a></li>
+          <li><a href="feed.xml">RSS feed</a></li>
         </ul>
       </nav>
     </aside>
@@ -1021,6 +1038,7 @@ And won Orteig’s Prize</div>
           <li><a href="#about">About Haikupedia</a></li>
           <li><a href="#about">Disclaimers (5-7-5)</a></li>
           <li><a href="submit.html">Submit an article</a></li>
+          <li><a href="feed.xml">RSS feed</a></li>
           <li><a href="#top">Back to top</a></li>
         </ul>
       </footer>
