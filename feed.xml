@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 14:51:47 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 14:53:49 +0000</lastBuildDate>
+    <item>
+      <title>Poinsettia</title>
+      <description>Red leaves, not petals
+Mexico&apos;s gift, Poinsett&apos;s name
+Poison? Nah. Just rude.</description>
+      <link>https://haikupedia.net/#poinsettia</link>
+      <guid isPermaLink="true">https://haikupedia.net/#poinsettia</guid>
+      <pubDate>Wed, 09 Dec 2026 14:53:49 +0000</pubDate>
+    </item>
     <item>
       <title>Eggnog</title>
       <description>Raw eggs, cream, and booze
@@ -178,15 +187,6 @@ Thank Isaac Newton</description>
       <link>https://haikupedia.net/#orig-coin-clipping</link>
       <guid isPermaLink="true">https://haikupedia.net/#orig-coin-clipping</guid>
       <pubDate>Thu, 08 Sep 2011 12:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Take a Break, It’s Labor Day</title>
-      <description>On the first Monday
-In September: day of rest!
-Yay for Labor Day!</description>
-      <link>https://haikupedia.net/#orig-labor-day</link>
-      <guid isPermaLink="true">https://haikupedia.net/#orig-labor-day</guid>
-      <pubDate>Mon, 05 Sep 2011 12:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
