@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 09 Dec 2026 14:53:49 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 14:56:40 +0000</lastBuildDate>
+    <item>
+      <title>Alfred Nobel</title>
+      <description>Read his own obit
+&quot;Merchant of death&quot;? Fine: Peace Prize
+Dale, don&apos;t fact-check this</description>
+      <link>https://haikupedia.net/#alfred-nobel</link>
+      <guid isPermaLink="true">https://haikupedia.net/#alfred-nobel</guid>
+      <pubDate>Thu, 10 Dec 2026 14:56:40 +0000</pubDate>
+    </item>
     <item>
       <title>Poinsettia</title>
       <description>Red leaves, not petals
@@ -178,15 +187,6 @@ to fight for freedom</description>
       <link>https://haikupedia.net/#orig-grito-de-dolores</link>
       <guid isPermaLink="true">https://haikupedia.net/#orig-grito-de-dolores</guid>
       <pubDate>Fri, 16 Sep 2011 12:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>Newton’s Contribution to Currency</title>
-      <description>A coin’s outer edge
-Ridged to prevent coin clipping
-Thank Isaac Newton</description>
-      <link>https://haikupedia.net/#orig-coin-clipping</link>
-      <guid isPermaLink="true">https://haikupedia.net/#orig-coin-clipping</guid>
-      <pubDate>Thu, 08 Sep 2011 12:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
