@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 10 Dec 2026 14:56:40 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 14:57:17 +0000</lastBuildDate>
+    <item>
+      <title>Jingle Bells</title>
+      <description>Smuggled into space:
+a one-inch harmonica
+Played for Jen. &quot;Thanks, Greg!&quot;</description>
+      <link>https://haikupedia.net/#jingle-bells</link>
+      <guid isPermaLink="true">https://haikupedia.net/#jingle-bells</guid>
+      <pubDate>Fri, 11 Dec 2026 14:57:17 +0000</pubDate>
+    </item>
     <item>
       <title>Alfred Nobel</title>
       <description>Read his own obit
@@ -178,15 +187,6 @@ And called it progress</description>
       <link>https://haikupedia.net/#orig-the-misplaced-lighthouse</link>
       <guid isPermaLink="true">https://haikupedia.net/#orig-the-misplaced-lighthouse</guid>
       <pubDate>Mon, 26 Sep 2011 12:00:00 +0000</pubDate>
-    </item>
-    <item>
-      <title>¡Viva México!</title>
-      <description>Father Hidalgo
-yelled and rallied the natives
-to fight for freedom</description>
-      <link>https://haikupedia.net/#orig-grito-de-dolores</link>
-      <guid isPermaLink="true">https://haikupedia.net/#orig-grito-de-dolores</guid>
-      <pubDate>Fri, 16 Sep 2011 12:00:00 +0000</pubDate>
     </item>
   </channel>
 </rss>
