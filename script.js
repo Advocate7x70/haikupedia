@@ -31,7 +31,7 @@
     var d = new Date();
     le.textContent = d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) +
       ", at " + d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) +
-      " (probably by someone counting on their fingers)";
+      " (probably by Dale, counting on his fingers)";
   }
 
   var toggle = document.getElementById("menu-toggle");
