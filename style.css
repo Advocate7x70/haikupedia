@@ -576,10 +576,6 @@ body.submitted .intro-blurb { display: none; }
   background: var(--stain-blue);
   border: 1.5px dashed var(--ink); border-radius: var(--wobble-2);
 }
-.explainer::before {
-  content: "Narrator\2019s note: "; font-style: normal; font-family: var(--doodle);
-  color: var(--accent-hover);
-}
 .haiku.solo, .haiku.solo:nth-child(n) { transform: none; max-width: 600px; margin: 14px 0 20px; }
 .haiku.solo:hover { transform: none; box-shadow: 3px 3px 0 var(--ink); }
 .haiku.solo { padding: 16px 20px 14px; }
