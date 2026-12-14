@@ -92,6 +92,11 @@
     });
   }
 
+  // per-haiku pages: "Copy link" button (static pages from scripts/build_pages.py)
+  document.querySelectorAll("[data-copy-url]").forEach(function (b) {
+    b.addEventListener("click", function () { copy(b.getAttribute("data-copy-url")); });
+  });
+
   var list = document.getElementById("haiku-list");
   if (!list) return;
   // the main list first (its first card is the featured article), then the original-2011 archive list
@@ -102,6 +107,11 @@
       .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "haiku";
   }
   function pageUrl(id) { return SITE + "#" + id; }
+  // Per-haiku page path. Must match page_slug() in scripts/build_pages.py.
+  function pageSlug(card, title) {
+    var o = card.getAttribute("data-page");
+    return o ? slugify(o) : slugify(title.replace(/['\u2018\u2019\u02bc]/g, ""));
+  }
 
   // ---- enhance every card: id anchor, linked title, share buttons ----
   var used = {};
@@ -114,11 +124,23 @@
     used[id] = true;
     card.id = id;
     card.setAttribute("data-title", title.toLowerCase());
+    // current haiku (not the 2011 archive) -> links and shares point at /haiku/<slug>/
+    var pageHref = card.closest("#haiku-list") ? "haiku/" + pageSlug(card, title) + "/" : "";
+    card.setAttribute("data-page-href", pageHref);
+    var shareUrl = pageHref ? SITE + pageHref : pageUrl(id);
 
     if (titleEl && !titleEl.querySelector("a")) {
       var a = document.createElement("a");
-      a.href = "#" + id; a.textContent = title; a.title = "Permalink to " + title;
+      a.href = pageHref || "#" + id; a.textContent = title; a.title = "Permalink to " + title;
       titleEl.textContent = ""; titleEl.appendChild(a);
+    }
+    var otd = card.getAttribute("data-onthisday");
+    if (otd && titleEl) {
+      var otdEl = document.createElement("div");
+      otdEl.className = "onthisday";
+      var otdB = document.createElement("b"); otdB.textContent = "On this day:";
+      otdEl.appendChild(otdB); otdEl.appendChild(document.createTextNode(" " + otd));
+      titleEl.parentNode.insertBefore(otdEl, titleEl.nextSibling);
     }
     var lines = text(linesEl);
     card.setAttribute("data-lines", lines);
@@ -129,15 +151,15 @@
     copyBtn.type = "button"; copyBtn.textContent = "\uD83D\uDD17 Copy link";
     copyBtn.setAttribute("aria-label", "Copy link to " + title);
     copyBtn.addEventListener("click", function () {
-      history.replaceState(null, "", "#" + id);
-      copy(pageUrl(id));
+      if (!pageHref) history.replaceState(null, "", "#" + id);
+      copy(shareUrl);
     });
     var x = document.createElement("a");
     x.textContent = "Share on X";
     x.target = "_blank"; x.rel = "noopener";
     x.setAttribute("aria-label", "Share " + title + " on X");
     x.href = "https://x.com/intent/post?text=" + encodeURIComponent(title + "\n\n" + lines + "\n\n") +
-      "&url=" + encodeURIComponent(pageUrl(id)) + "&via=haikupedia";
+      "&url=" + encodeURIComponent(shareUrl) + "&via=haikupedia";
     actions.appendChild(copyBtn); actions.appendChild(x);
     card.appendChild(actions);
   });
@@ -157,12 +179,12 @@
     var srcA = f.querySelector(".source a");
     slot.innerHTML = "";
     var h = document.createElement("h3"); h.className = "tfa-title";
-    var ha = document.createElement("a"); ha.href = "#" + f.id; ha.textContent = fTitle; h.appendChild(ha);
+    var ha = document.createElement("a"); ha.href = f.getAttribute("data-page-href") || "#" + f.id; ha.textContent = fTitle; h.appendChild(ha);
     var p = document.createElement("p"); p.className = "tfa-lines"; p.textContent = fLines;
     var meta = document.createElement("p"); meta.className = "tfa-meta";
     meta.innerHTML = "Freshly condensed from the full-length article on " +
       (srcA ? '<a href="' + srcA.href + '" target="_blank" rel="noopener">Wikipedia</a>' : "Wikipedia") +
-      ', which is roughly 9,000 syllables too long. (<a href="#' + f.id + '">Full article\u2026</a>)';
+      ', which is roughly 9,000 syllables too long. (<a href="' + (f.getAttribute("data-page-href") || "#" + f.id) + '">Full article\u2026</a>)';
     slot.appendChild(h); slot.appendChild(p); slot.appendChild(meta);
   }
 

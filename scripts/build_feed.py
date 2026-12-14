@@ -84,7 +84,7 @@ class PageParser(HTMLParser):
     """Pull haiku cards out of #haiku-list and #archive-list, plus all element ids."""
 
     LIST_IDS = {"haiku-list", "archive-list"}
-    FIELDS = {"title", "lines", "source"}
+    FIELDS = {"title", "lines", "source", "explainer"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -116,14 +116,20 @@ class PageParser(HTMLParser):
         if self._list is None:
             return
 
+        if self._field == "source" and tag == "a" and self._card is not None and not self._card["source_url"]:
+            self._card["source_url"] = ad.get("href", "")
+
         classes = ad.get("class", "").split()
         if self._card is None and tag == "div" and "haiku" in classes:
             self._card = {
                 "list": self._list,
                 "data-slug": ad.get("data-slug") or "",
+                "data-onthisday": ad.get("data-onthisday") or "",
                 "title": "",
                 "lines": "",
                 "source": "",
+                "explainer": "",
+                "source_url": "",
             }
             self._card_depth = self._depth
             return
