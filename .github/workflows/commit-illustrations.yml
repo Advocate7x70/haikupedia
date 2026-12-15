@@ -1,0 +1,39 @@
+name: Commit illustration PNGs
+
+on:
+  push:
+    branches: [main, preview-haiku-pages]
+    paths:
+      - illustrations-b64/*.json
+  workflow_dispatch:
+
+jobs:
+  commit-illustrations:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode illustrations and commit
+        run: |
+          python3 << 'PY'
+          import json, base64, pathlib, re, glob
+          n = 0
+          for jf in sorted(glob.glob("illustrations-b64/*.json")):
+              data = json.loads(pathlib.Path(jf).read_text())
+              for path, b64 in data.items():
+                  if not re.fullmatch(r"images/[A-Za-z0-9._-]+\.png", path):
+                      raise SystemExit(f"refusing path {path}")
+                  pathlib.Path(path).write_bytes(base64.b64decode(b64))
+                  n += 1
+          print("wrote", n, "images")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q --ignore-unmatch illustrations-b64/*.json
+          rmdir illustrations-b64 2>/dev/null || true
+          git add images
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Add illustration image: Amundsen's South Pole expedition"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
