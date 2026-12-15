@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 14:53:27 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:52:48 +0000</lastBuildDate>
+    <item>
+      <title>Esperanto</title>
+      <description>A horror movie:
+Shatner, in Esperanto.
+My Friday night plans</description>
+      <link>https://haikupedia.net/#esperanto</link>
+      <guid isPermaLink="true">https://haikupedia.net/#esperanto</guid>
+      <pubDate>Tue, 15 Dec 2026 14:52:48 +0000</pubDate>
+    </item>
     <item>
       <title>Amundsen&apos;s South Pole expedition</title>
       <description>First at the South Pole
@@ -177,15 +186,6 @@ Hair like he fought a windstorm
 And somehow he won</description>
       <link>https://haikupedia.net/#albert-einstein</link>
       <guid isPermaLink="true">https://haikupedia.net/#albert-einstein</guid>
-      <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
-    </item>
-    <item>
-      <title>World War II</title>
-      <description>Everyone picked sides
-Then invented bigger bombs
-And called it progress</description>
-      <link>https://haikupedia.net/#world-war-ii</link>
-      <guid isPermaLink="true">https://haikupedia.net/#world-war-ii</guid>
       <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
     </item>
   </channel>
