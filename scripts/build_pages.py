@@ -93,6 +93,21 @@ def render_page(card: dict, newer: dict | None, older: dict | None, css_v: str, 
     explainer = ""
     if card.get("explainer"):
         explainer = f'\n          <div class="explainer">{esc(card["explainer"])}</div>'
+    drawing = ""
+    d = card.get("drawing")
+    if d and d.get("src"):
+        src = d["src"]
+        if not src.startswith(("/", "http://", "https://")):
+            src = "/" + src  # pages live in /haiku/<slug>/, so use a root-relative path
+        size = ""
+        if d.get("width"):
+            size += f' width="{esc(d["width"])}"'
+        if d.get("height"):
+            size += f' height="{esc(d["height"])}"'
+        drawing = (
+            f'\n          <div class="drawing"><img src="{esc(src)}"{size} '
+            f'alt="{esc(d.get("alt", ""))}" loading="lazy"></div>'
+        )
     source = ""
     if card.get("source_url"):
         source = (
@@ -232,7 +247,7 @@ def render_page(card: dict, newer: dict | None, older: dict | None, css_v: str, 
       <div class="body-area haiku-page">
         <h1 class="firstHeading">{esc(title)}</h1>
         <div class="siteSub">{sub}</div>{otd}
-        <article class="haiku solo" id="{esc(slug)}">
+        <article class="haiku solo" id="{esc(slug)}">{drawing}
           <div class="lines">{esc(lines)}</div>{explainer}{source}
           <div class="actions">
             <a href="{esc(x_share_url(card, url))}" target="_blank" rel="noopener" aria-label="Share {esc(title)} on X">Share on X</a>

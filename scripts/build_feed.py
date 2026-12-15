@@ -100,6 +100,7 @@ class PageParser(HTMLParser):
         self._field_depth = 0
         self._parts: list[str] = []
         self._skip_depth = 0  # ignore nested tags inside a field? no, we want text
+        self._in_drawing = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = {k: (v or "") for k, v in attrs}
@@ -130,9 +131,21 @@ class PageParser(HTMLParser):
                 "source": "",
                 "explainer": "",
                 "source_url": "",
+                "drawing": None,
             }
             self._card_depth = self._depth
             return
+
+        if self._card is not None and tag == "img" and self._in_drawing:
+            self._card["drawing"] = {
+                "src": ad.get("src", ""),
+                "width": ad.get("width", ""),
+                "height": ad.get("height", ""),
+                "alt": ad.get("alt", ""),
+            }
+
+        if self._card is not None and tag == "div" and "drawing" in classes:
+            self._in_drawing = True
 
         if self._card is not None and self._field is None and tag == "div" and ad.get("class") in self.FIELDS:
             self._field = ad["class"]
@@ -153,6 +166,9 @@ class PageParser(HTMLParser):
             self._card[self._field] = text
             self._field = None
             self._parts = []
+
+        if self._in_drawing and tag == "div":
+            self._in_drawing = False
 
         if self._card is not None and tag == "div" and self._depth == self._card_depth:
             bucket = self.current if self._card["list"] == "haiku-list" else self.archive
