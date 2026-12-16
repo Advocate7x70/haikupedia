@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 14:52:48 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 14:48:01 +0000</lastBuildDate>
+    <item>
+      <title>Boston Tea Party</title>
+      <description>Harbor full of tea.
+Someone scooped up a sample.
+Archived. Still steeping.</description>
+      <link>https://haikupedia.net/#boston-tea-party</link>
+      <guid isPermaLink="true">https://haikupedia.net/#boston-tea-party</guid>
+      <pubDate>Wed, 16 Dec 2026 14:48:01 +0000</pubDate>
+    </item>
     <item>
       <title>Esperanto</title>
       <description>A horror movie:
@@ -177,15 +186,6 @@ Just expensive lottery
 Tickets you can&apos;t touch</description>
       <link>https://haikupedia.net/#bitcoin</link>
       <guid isPermaLink="true">https://haikupedia.net/#bitcoin</guid>
-      <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
-    </item>
-    <item>
-      <title>Albert Einstein</title>
-      <description>E equals mc squared
-Hair like he fought a windstorm
-And somehow he won</description>
-      <link>https://haikupedia.net/#albert-einstein</link>
-      <guid isPermaLink="true">https://haikupedia.net/#albert-einstein</guid>
       <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
     </item>
   </channel>
