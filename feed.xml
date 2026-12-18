@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 14:55:16 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 14:55:36 +0000</lastBuildDate>
+    <item>
+      <title>Epimetheus (moon)</title>
+      <description>Called Janus twelve years
+by people who studied it.
+Jen called me &quot;Kevin.&quot;</description>
+      <link>https://haikupedia.net/#epimetheus-moon</link>
+      <guid isPermaLink="true">https://haikupedia.net/#epimetheus-moon</guid>
+      <pubDate>Fri, 18 Dec 2026 14:55:36 +0000</pubDate>
+    </item>
     <item>
       <title>Wright Flyer</title>
       <description>Twelve seconds of flight.
@@ -177,15 +186,6 @@ Until the can opener sings
 Then they remember love</description>
       <link>https://haikupedia.net/#cat</link>
       <guid isPermaLink="true">https://haikupedia.net/#cat</guid>
-      <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
-    </item>
-    <item>
-      <title>Pizza</title>
-      <description>Tomato, cheese, and crust
-The circular argument
-That always wins at night</description>
-      <link>https://haikupedia.net/#pizza</link>
-      <guid isPermaLink="true">https://haikupedia.net/#pizza</guid>
       <pubDate>Tue, 01 Dec 2026 06:21:04 +0000</pubDate>
     </item>
   </channel>
