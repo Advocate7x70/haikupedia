@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 14:53:34 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:53:39 +0000</lastBuildDate>
+    <item>
+      <title>Festivus</title>
+      <description>It marked a first date:
+a clock in a bag, nailed up.
+I do own a clock.</description>
+      <link>https://haikupedia.net/#festivus</link>
+      <guid isPermaLink="true">https://haikupedia.net/#festivus</guid>
+      <pubDate>Wed, 23 Dec 2026 14:53:39 +0000</pubDate>
+    </item>
     <item>
       <title>Basketball</title>
       <description>First hoops had bottoms.
@@ -177,15 +186,6 @@ Motivation in a cup
 Morning&apos;s only friend</description>
       <link>https://haikupedia.net/#coffee</link>
       <guid isPermaLink="true">https://haikupedia.net/#coffee</guid>
-      <pubDate>Tue, 01 Dec 2026 06:22:34 +0000</pubDate>
-    </item>
-    <item>
-      <title>Dog</title>
-      <description>Loyal, dumb, and happy
-Would follow you off a cliff
-If you threw a stick</description>
-      <link>https://haikupedia.net/#dog</link>
-      <guid isPermaLink="true">https://haikupedia.net/#dog</guid>
       <pubDate>Tue, 01 Dec 2026 06:22:34 +0000</pubDate>
     </item>
   </channel>
