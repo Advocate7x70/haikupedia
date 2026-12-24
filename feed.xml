@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 14:53:39 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 14:52:31 +0000</lastBuildDate>
+    <item>
+      <title>NORAD Tracks Santa</title>
+      <description>NORAD: Santa&apos;s down.
+Planes find him on Hudson Bay,
+bandaging Dancer.</description>
+      <link>https://haikupedia.net/#norad-tracks-santa</link>
+      <guid isPermaLink="true">https://haikupedia.net/#norad-tracks-santa</guid>
+      <pubDate>Thu, 24 Dec 2026 14:52:31 +0000</pubDate>
+    </item>
     <item>
       <title>Festivus</title>
       <description>It marked a first date:
@@ -177,15 +186,6 @@ Also sells you shoes and starts
 Arguments for free</description>
       <link>https://haikupedia.net/#the-internet</link>
       <guid isPermaLink="true">https://haikupedia.net/#the-internet</guid>
-      <pubDate>Tue, 01 Dec 2026 06:22:34 +0000</pubDate>
-    </item>
-    <item>
-      <title>Coffee</title>
-      <description>Beans that become liquid
-Motivation in a cup
-Morning&apos;s only friend</description>
-      <link>https://haikupedia.net/#coffee</link>
-      <guid isPermaLink="true">https://haikupedia.net/#coffee</guid>
       <pubDate>Tue, 01 Dec 2026 06:22:34 +0000</pubDate>
     </item>
   </channel>
