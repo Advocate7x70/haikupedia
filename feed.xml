@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 24 Dec 2026 14:52:31 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 14:54:02 +0000</lastBuildDate>
+    <item>
+      <title>Gävle Goat</title>
+      <description>Giant straw goat, burned.
+Suspects: Santa, Gingerbread.
+Dale, your alibi?</description>
+      <link>https://haikupedia.net/#gavle-goat</link>
+      <guid isPermaLink="true">https://haikupedia.net/#gavle-goat</guid>
+      <pubDate>Fri, 25 Dec 2026 14:54:02 +0000</pubDate>
+    </item>
     <item>
       <title>NORAD Tracks Santa</title>
       <description>NORAD: Santa&apos;s down.
@@ -178,15 +187,6 @@ Still has a big heart</description>
       <link>https://haikupedia.net/#pluto</link>
       <guid isPermaLink="true">https://haikupedia.net/#pluto</guid>
       <pubDate>Tue, 01 Dec 2026 06:24:01 +0000</pubDate>
-    </item>
-    <item>
-      <title>The Internet</title>
-      <description>A library that
-Also sells you shoes and starts
-Arguments for free</description>
-      <link>https://haikupedia.net/#the-internet</link>
-      <guid isPermaLink="true">https://haikupedia.net/#the-internet</guid>
-      <pubDate>Tue, 01 Dec 2026 06:22:34 +0000</pubDate>
     </item>
   </channel>
 </rss>
