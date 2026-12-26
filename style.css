@@ -558,3 +558,24 @@ body.submitted .intro-blurb { display: none; }
 @media print {
   .article-form .submit-btn, .form-alt { display: none !important; }
 }
+
+/* ---------- per-haiku pages ---------- */
+.haiku.solo, .haiku.solo:nth-child(n) { transform: none; max-width: 600px; margin: 14px 0 20px; }
+.haiku.solo:hover { transform: none; box-shadow: 3px 3px 0 var(--ink); }
+.haiku.solo { padding: 16px 20px 14px; }
+.haiku.solo .lines { font-size: 1.85em; }
+.haiku-page .siteSub { margin-bottom: 10px; }
+.haiku-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; max-width: 600px; font-family: var(--doodle); }
+.haiku-back { font-family: var(--doodle); margin: 10px 0 18px; }
+
+/* ---------- 404 page ---------- */
+.not-found { max-width: 600px; margin: 10px 0 24px; }
+.not-found .big-404 {
+  font-family: var(--marker); font-size: 5.5em; line-height: 1; margin: 6px 0 4px;
+  color: var(--accent); transform: rotate(-2deg); display: inline-block;
+}
+.not-found .lines {
+  font-family: var(--script); font-weight: 600; font-size: 1.6em; line-height: 1.4;
+  white-space: pre-line; margin: 8px 0 14px;
+}
+.not-found ul { margin: 6px 0 0 22px; }

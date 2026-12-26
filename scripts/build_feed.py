@@ -10,7 +10,9 @@ GitHub Action that calls it) keeps the RSS feed in sync. JSON-LD on the
 homepage is WebSite-only and is not generated here.
 
 Item anchors match script.js: data-slug if present, otherwise a slug of
-the title, de-duplicated against existing element ids. pubDate for
+the title, de-duplicated against existing element ids. Item links point at
+the static per-haiku pages (haiku/<slug>/, see scripts/build_pages.py);
+page slugs come from page_slug() below. pubDate for
 current haikus comes from git history (the first "Add haiku:" commit for
 that title). Archive entries use "originally posted Month Day, Year".
 """
@@ -70,6 +72,36 @@ def slugify(s: str) -> str:
     return s or "haiku"
 
 
+_APOS = re.compile(r"['‘’ʼ]")
+
+
+def page_slug(card: dict) -> str:
+    """Static page slug for a card (haiku/<slug>/). Must match pageSlug() in script.js.
+
+    The lowercase, hyphenated title with apostrophes dropped
+    (Amundsen's South Pole expedition -> amundsens-south-pole-expedition),
+    or the card's data-page attribute if it has one.
+    """
+    override = card.get("data-page")
+    if override:
+        return slugify(override)
+    return slugify(_APOS.sub("", card["title"]))
+
+
+def assign_page_slugs(current: list[dict], archive: list[dict]) -> None:
+    """Set card["slug"] for every card; abort on a collision."""
+    seen: dict[str, str] = {}
+    for card in current + archive:
+        slug = page_slug(card)
+        if slug in seen:
+            raise SystemExit(
+                f"duplicate page slug {slug!r}: {seen[slug]!r} and {card['title']!r} "
+                '(add data-page="..." to one of them)'
+            )
+        seen[slug] = card["title"]
+        card["slug"] = slug
+
+
 def xml_text(s: str) -> str:
     return escape(s, {"'": "&apos;", '"': "&quot;"})
 
@@ -84,7 +116,7 @@ class PageParser(HTMLParser):
     """Pull haiku cards out of #haiku-list and #archive-list, plus all element ids."""
 
     LIST_IDS = {"haiku-list", "archive-list"}
-    FIELDS = {"title", "lines", "source"}
+    FIELDS = {"title", "lines", "source", "byline"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -99,7 +131,7 @@ class PageParser(HTMLParser):
         self._field: str | None = None
         self._field_depth = 0
         self._parts: list[str] = []
-        self._skip_depth = 0  # ignore nested tags inside a field? no, we want text
+        self._in_drawing = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         ad = {k: (v or "") for k, v in attrs}
@@ -116,17 +148,35 @@ class PageParser(HTMLParser):
         if self._list is None:
             return
 
+        if self._card is not None and self._field == "source" and tag == "a" and not self._card["source_url"]:
+            self._card["source_url"] = ad.get("href", "")
+
         classes = ad.get("class", "").split()
         if self._card is None and tag == "div" and "haiku" in classes:
             self._card = {
                 "list": self._list,
                 "data-slug": ad.get("data-slug") or "",
+                "data-page": ad.get("data-page") or "",
                 "title": "",
                 "lines": "",
                 "source": "",
+                "byline": "",
+                "source_url": "",
+                "drawing": None,
             }
             self._card_depth = self._depth
             return
+
+        if self._card is not None and tag == "img" and self._in_drawing:
+            self._card["drawing"] = {
+                "src": ad.get("src", ""),
+                "width": ad.get("width", ""),
+                "height": ad.get("height", ""),
+                "alt": ad.get("alt", ""),
+            }
+
+        if self._card is not None and tag == "div" and "drawing" in classes:
+            self._in_drawing = True
 
         if self._card is not None and self._field is None and tag == "div" and ad.get("class") in self.FIELDS:
             self._field = ad["class"]
@@ -147,6 +197,9 @@ class PageParser(HTMLParser):
             self._card[self._field] = text
             self._field = None
             self._parts = []
+
+        if self._in_drawing and tag == "div":
+            self._in_drawing = False
 
         if self._card is not None and tag == "div" and self._depth == self._card_depth:
             bucket = self.current if self._card["list"] == "haiku-list" else self.archive
@@ -291,7 +344,7 @@ def render_feed(items: list[dict], built: datetime) -> str:
         f"    <lastBuildDate>{last_build}</lastBuildDate>",
     ]
     for item in items:
-        url = f"{SITE}#{item['id']}"
+        url = f"{SITE}haiku/{item['slug']}/"
         desc = item["lines"]
         lines.append("    <item>")
         lines.append(f"      <title>{xml_text(item['title'])}</title>")
@@ -314,6 +367,7 @@ def main() -> int:
         raise SystemExit("no haikus found in index.html")
     # script.js assigns ids to #haiku-list cards first, then #archive-list
     assign_ids(current + archive, existing_ids)
+    assign_page_slugs(current, archive)
     git_dates, initial = load_git_dates(REPO_ROOT)
     items = build_items(current, archive, git_dates, initial)
     # lastBuildDate is the newest item pubDate when known, else now — but

@@ -1,4 +1,4 @@
-name: Update RSS feed
+name: Update RSS feed, sitemap and haiku pages
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - scripts/build_feed.py
+      - scripts/build_pages.py
       - .github/workflows/build-feed.yml
   workflow_dispatch:
 
@@ -19,17 +20,23 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Adds a static <a href="haiku/<slug>/"> to any card title that lacks one,
+      # writes haiku/<slug>/index.html for every haiku, and regenerates sitemap.xml.
+      - name: Regenerate haiku pages, homepage links and sitemap.xml
+        run: python3 scripts/build_pages.py
+
+      # Runs after build_pages.py so feed links use the same page slugs.
       - name: Regenerate feed.xml
         run: python3 scripts/build_feed.py
 
-      - name: Commit feed.xml if it changed
+      - name: Commit generated files if they changed
         run: |
-          if git diff --quiet -- feed.xml; then
-            echo "feed.xml unchanged"
+          git add feed.xml sitemap.xml index.html haiku
+          if git diff --cached --quiet; then
+            echo "generated files unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add feed.xml
-          git commit -m "Update RSS feed from latest haikus"
+          git commit -m "Update RSS feed, sitemap and haiku pages from latest haikus"
           git push
