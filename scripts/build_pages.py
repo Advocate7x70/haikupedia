@@ -13,7 +13,8 @@ is a plain <a href="haiku/<slug>/"> link, so crawlers (and readers without
 JavaScript) can reach each page from the homepage. New daily entries only need
 the usual markup; the GitHub Action adds their link on the next run.
 
-Optional card attribute:
+Optional card fields:
+  div.explainer          -> a short narrator explanation, shown under the haiku
   data-page="slug"       -> override the page slug
 
 The page slug is the lowercase, hyphenated title with apostrophes dropped
@@ -133,6 +134,9 @@ def render_page(card: dict, newer: dict | None, older: dict | None, css_v: str, 
     byline = ""
     if card.get("byline"):
         byline = f'\n          <div class="byline">{esc(card["byline"])}</div>'
+    explainer = ""
+    if card.get("explainer"):
+        explainer = f'\n          <div class="explainer">{esc(card["explainer"])}</div>'
     source = ""
     if card.get("source"):
         source = f'\n          <div class="source">{render_source(card)}</div>'
@@ -276,7 +280,7 @@ def render_page(card: dict, newer: dict | None, older: dict | None, css_v: str, 
         <h1 class="firstHeading">{esc(title)}</h1>
         <div class="siteSub">{sub}</div>
         <article class="{card_class}" id="{esc(anchor)}">{byline}{drawing}
-          <div class="lines">{esc(lines)}</div>{source}
+          <div class="lines">{esc(lines)}</div>{explainer}{source}
           <div class="actions">
             <button type="button" data-copy-url="{esc(url)}" aria-label="Copy link to {esc(title)}">&#128279; Copy link</button>
             <a href="{esc(x_share_url(card, url))}" target="_blank" rel="noopener" aria-label="Share {esc(title)} on X">Share on X</a>
@@ -370,7 +374,12 @@ def render_sitemap(cards: list[dict], home_mod: datetime | None, submit_mod: dat
     out += entry(SITE, home_mod, "daily", "1.0")
     out += entry(SITE + "submit.html", submit_mod, "monthly", "0.5")
     for c in cards:
-        out += entry(f"{SITE}haiku/{c['slug']}/", c.get("posted"), "yearly", "0.6")
+        posted = c.get("posted")
+        page_mod = git_last_commit(f"haiku/{c['slug']}/index.html")
+        mod = posted
+        if page_mod and (mod is None or page_mod > mod):
+            mod = page_mod
+        out += entry(f"{SITE}haiku/{c['slug']}/", mod, "yearly", "0.6")
     out += ["</urlset>", ""]
     return "\n".join(out)
 

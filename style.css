@@ -265,7 +265,7 @@ s::after, del::after {
   border-radius: var(--wobble-2); padding: 10px 14px;
 }
 
-/* ---------- haiku cards (data format must stay: .haiku > .title / .lines / .source) ---------- */
+/* ---------- haiku cards (data format: .haiku > .title / .lines / optional .explainer / .source) ---------- */
 .haiku-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
 .haiku {
   position: relative; background: var(--sheet);
@@ -297,6 +297,12 @@ s::after, del::after {
 }
 .cn { font-family: var(--doodle); font-style: normal; font-size: 0.62em; white-space: nowrap; line-height: 1; }
 .cn a { color: var(--accent) !important; }
+.haiku .explainer {
+  margin: 10px 0 0; padding: 6px 10px 7px;
+  font-size: 0.9em; line-height: 1.35; font-style: italic; color: var(--ink-soft);
+  background: var(--stain-blue);
+  border: 1.5px dashed var(--ink); border-radius: var(--wobble-2);
+}
 .haiku .source {
   font-size: 0.88em; color: var(--muted); margin-top: 10px; padding-top: 6px;
   border-top: 2px dotted var(--ink);
@@ -564,6 +570,7 @@ body.submitted .intro-blurb { display: none; }
 .haiku.solo:hover { transform: none; box-shadow: 3px 3px 0 var(--ink); }
 .haiku.solo { padding: 16px 20px 14px; }
 .haiku.solo .lines { font-size: 1.85em; }
+.haiku.solo .explainer { font-size: 1em; }
 .haiku-page .siteSub { margin-bottom: 10px; }
 .haiku-pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; max-width: 600px; font-family: var(--doodle); }
 .haiku-back { font-family: var(--doodle); margin: 10px 0 18px; }
