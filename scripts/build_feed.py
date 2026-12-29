@@ -116,7 +116,7 @@ class PageParser(HTMLParser):
     """Pull haiku cards out of #haiku-list and #archive-list, plus all element ids."""
 
     LIST_IDS = {"haiku-list", "archive-list"}
-    FIELDS = {"title", "lines", "source", "byline"}
+    FIELDS = {"title", "lines", "source", "byline", "explainer"}
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -161,6 +161,7 @@ class PageParser(HTMLParser):
                 "lines": "",
                 "source": "",
                 "byline": "",
+                "explainer": "",
                 "source_url": "",
                 "drawing": None,
             }
@@ -346,6 +347,8 @@ def render_feed(items: list[dict], built: datetime) -> str:
     for item in items:
         url = f"{SITE}haiku/{item['slug']}/"
         desc = item["lines"]
+        if item.get("explainer"):
+            desc = desc + "\n\n" + item["explainer"]
         lines.append("    <item>")
         lines.append(f"      <title>{xml_text(item['title'])}</title>")
         lines.append(f"      <description>{xml_text(desc)}</description>")
