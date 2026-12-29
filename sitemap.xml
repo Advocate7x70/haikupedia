@@ -14,6 +14,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://haikupedia.net/haiku/charles-goodyear/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://haikupedia.net/haiku/tux-mascot/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>yearly</changefreq>

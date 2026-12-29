@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 14:59:17 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 14:54:01 +0000</lastBuildDate>
+    <item>
+      <title>Charles Goodyear</title>
+      <description>Eighteen fifty-five:
+jailed in England and in France.
+Plus honored. Good year.</description>
+      <link>https://haikupedia.net/haiku/charles-goodyear/</link>
+      <guid isPermaLink="true">https://haikupedia.net/haiku/charles-goodyear/</guid>
+      <pubDate>Tue, 29 Dec 2026 14:54:01 +0000</pubDate>
+    </item>
     <item>
       <title>Tux (mascot)</title>
       <description>Penguin bites Linus.
@@ -211,15 +220,6 @@ Now it writes haiku
 The field was founded at a Dartmouth workshop in 1956. Excitement later collapsed into funding droughts called AI winters, then returned. I have had similar winters, usually in February, and without the funding.</description>
       <link>https://haikupedia.net/haiku/artificial-intelligence/</link>
       <guid isPermaLink="true">https://haikupedia.net/haiku/artificial-intelligence/</guid>
-      <pubDate>Tue, 01 Dec 2026 06:24:01 +0000</pubDate>
-    </item>
-    <item>
-      <title>Tardigrade</title>
-      <description>Microscopic tank
-Boiled, frozen, shot into space
-Still just wants a moss</description>
-      <link>https://haikupedia.net/haiku/tardigrade/</link>
-      <guid isPermaLink="true">https://haikupedia.net/haiku/tardigrade/</guid>
       <pubDate>Tue, 01 Dec 2026 06:24:01 +0000</pubDate>
     </item>
   </channel>
