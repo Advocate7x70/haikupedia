@@ -7,7 +7,16 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 30 Dec 2026 14:57:35 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 14:58:18 +0000</lastBuildDate>
+    <item>
+      <title>Times Square Ball</title>
+      <description>Leap second? The ball
+takes sixty-one seconds down.
+One-second light show.</description>
+      <link>https://haikupedia.net/haiku/times-square-ball/</link>
+      <guid isPermaLink="true">https://haikupedia.net/haiku/times-square-ball/</guid>
+      <pubDate>Thu, 31 Dec 2026 14:58:18 +0000</pubDate>
+    </item>
     <item>
       <title>Rudyard Kipling</title>
       <description>Conan Doyle teaches
@@ -208,17 +217,6 @@ Now: fry all the things</description>
       <link>https://haikupedia.net/haiku/hanukkah/</link>
       <guid isPermaLink="true">https://haikupedia.net/haiku/hanukkah/</guid>
       <pubDate>Wed, 02 Dec 2026 14:52:58 +0000</pubDate>
-    </item>
-    <item>
-      <title>Advent calendar</title>
-      <description>German Lutherans
-Hid Bible scenes behind doors
-Now: tiny jam jars
-
-German Lutherans began using Advent calendars in the 19th century, with pictures or Bible verses behind little doors. Modern ones often hide chocolate or tiny jars of jam. I open them early. Every year.</description>
-      <link>https://haikupedia.net/haiku/advent-calendar/</link>
-      <guid isPermaLink="true">https://haikupedia.net/haiku/advent-calendar/</guid>
-      <pubDate>Tue, 01 Dec 2026 14:49:19 +0000</pubDate>
     </item>
   </channel>
 </rss>

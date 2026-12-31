@@ -14,8 +14,14 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://haikupedia.net/haiku/times-square-ball/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://haikupedia.net/haiku/rudyard-kipling/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
