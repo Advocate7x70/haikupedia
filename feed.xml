@@ -7,7 +7,18 @@
     <description>Wikipedia articles summarized as funny 5-7-5 haiku. The encyclopedia anyone can finish reading.</description>
     <language>en-us</language>
     <atom:link href="https://haikupedia.net/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 31 Dec 2026 14:58:18 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:52:27 +0000</lastBuildDate>
+    <item>
+      <title>Rose Parade</title>
+      <description>Old Tournament fun:
+camel versus elephant.
+I&apos;d still come in third.
+
+Around 1900, Pasadena&apos;s Tournament of Roses added ostrich races, bronco busting, and a race between a camel and an elephant. The elephant won. I have never raced either animal, and I intend to keep it that way.</description>
+      <link>https://haikupedia.net/haiku/rose-parade/</link>
+      <guid isPermaLink="true">https://haikupedia.net/haiku/rose-parade/</guid>
+      <pubDate>Fri, 01 Jan 2027 14:52:27 +0000</pubDate>
+    </item>
     <item>
       <title>Times Square Ball</title>
       <description>Leap second? The ball
@@ -214,15 +225,6 @@ Krampus appears December 5, the night before St. Nicholas Day, with birch rods f
       <link>https://haikupedia.net/haiku/krampus/</link>
       <guid isPermaLink="true">https://haikupedia.net/haiku/krampus/</guid>
       <pubDate>Thu, 03 Dec 2026 14:55:44 +0000</pubDate>
-    </item>
-    <item>
-      <title>Hanukkah</title>
-      <description>Maccabees revolt
-One day&apos;s lamp burns eight whole days
-Now: fry all the things</description>
-      <link>https://haikupedia.net/haiku/hanukkah/</link>
-      <guid isPermaLink="true">https://haikupedia.net/haiku/hanukkah/</guid>
-      <pubDate>Wed, 02 Dec 2026 14:52:58 +0000</pubDate>
     </item>
   </channel>
 </rss>
